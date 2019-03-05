@@ -15,11 +15,10 @@ For faster Query of time series related matrix data must be sharded with appropr
 
 * 3. provide metrics to customers with at most one hour delay.
 
-This design will maximum use of available hardware top provide matrix every hour. If it fails scaling is necessary.
+This design will maximum use of available hardware top provide matrix every hour. If it fails scaling is necessary in data processing (Hadoop) layer.
 
 * 4. run with minimum downtime.
-
-High availability Cluster has to be configured in different level. In storage level database cluster can be used. For middleware Linux high availability cluster can be used.   
+High availability Cluster has to be configured in different level. Hadoop has builtin redundancy. So, masternode and datanode failure will be handled by hadoop. In storage level, MongoDB replica set provide redundancy in Database. For middleware Linux high availability cluster can be used.   
 
 * 5. have the ability to reprocess historical data in case of bugs in the processing logic.
 

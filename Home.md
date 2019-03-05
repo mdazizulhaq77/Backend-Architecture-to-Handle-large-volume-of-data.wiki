@@ -6,11 +6,9 @@
 ![](https://github.com/mdazizulhaq77/Backend-Architecture-to-Handle-large-volume-of-data/blob/master/Backend%20System%20(1).png)
 
 * 1. handle large write volume: Billions write events per day.
-This is usually happens during collection of input data. Input data can be stored on file or in Database. I prefer to store in file for less overhead. In order to handle large volume of write operation, file can be memory mapped. It will decrease number of write system call of operating system and buffer copy between kernel space and user space. 
+This usually happens during collection of input data. Input data can be stored on file or in Database. I prefer to store in file for less overhead. In order to handle large volume of write operation, file can be memory mapped. It will decrease number of write system call of operating system and buffer copy between kernel space and user space. 
 
 * 2. handle large read/query volume: Millions merchants want to get insight about their business. Read/Query patterns are time-series related metrics.
-There 
-
 For faster Query of time series related matrix data must be sharded with appropriate shard key. A simple shardkey can be(Key, Date) where key can be any useful report. For example Google Anaylytics like system you want to know "How many people view page X on date Y". In this case shard key is (page, date). It will make the query much as query load is distributed among the mongodb shards.
 
 * 3. provide metrics to customers with at most one hour delay.

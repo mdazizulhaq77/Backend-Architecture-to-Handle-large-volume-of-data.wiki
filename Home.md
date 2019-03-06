@@ -22,7 +22,7 @@ High availability Cluster has to be configured in different level. Hadoop has bu
 
 * 5. have the ability to reprocess historical data in case of bugs in the processing logic.
 
-Backend batch process should be able to run for individual date or period. When rerunning for previous date, system will revert to previous state. For example, a report like "How many people view page X on month Y", if this report is already generated it should be reverted to previous before rerunning the backend system for specific date. All the input data should be backed up so that system can be reverted and brought back to live again.
+Backend batch process should be able to run for individual date or period. When rerunning for previous date, system will revert to previous state. For example, a report like "How many people view page X on month Y", if this report is already generated it can not be reverted to a specific date. Backup of input files and database should be taken in order to allow the system rerunning. 
 
 
 

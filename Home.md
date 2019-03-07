@@ -11,7 +11,7 @@ This usually happens during collection of input data. Input data can be stored o
 
 * 2. handle large read/query volume: Millions merchants want to get insight about their business. Read/Query patterns are time-series related metrics.
 
-For faster Query of time series related matrix data must be sharded with appropriate shard key. A simple shardkey can be(Key, Date) where key can be any useful report. For example Google Anaylytics like system you want to know "How many people view page X on date Y". In this case shard key is (page, date). It will make the query much faster as query load is distributed among the mongodb shards.
+For faster Query of time series related matrix data must be indexed and  sharded with appropriate shard key. A simple shardkey can be(Key, Date) where key can be any useful report. For example Google Anaylytics like system you want to know "How many people view page X on date Y". In this case shard key is (page, date). It will make the query much faster as query load is distributed among the mongodb shards.
 
 * 3. provide metrics to customers with at most one hour delay.
 

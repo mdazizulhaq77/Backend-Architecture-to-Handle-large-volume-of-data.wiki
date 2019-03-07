@@ -7,7 +7,7 @@
 
 * 1. handle large write volume: Billions write events per day.
 
-This usually happens during collection of input data. Input data can be stored on file or in Database. I prefer to store in flat file for less overhead. In order to handle large volume of write operation, file can be memory mapped. It will decrease number of write system call of operating system and buffer copy between kernel space and user space. 
+This usually happens during collection of input data. Input data can be stored on file or in Database. I prefer to store in flat file for less overhead. In order to handle large volume of write operation, file can be memory mapped. It will decrease number of write system call of operating system and buffer copy between kernel space and user space. Node JS can be used to reduce waiting time of data collection request.  
 
 * 2. handle large read/query volume: Millions merchants want to get insight about their business. Read/Query patterns are time-series related metrics.
 

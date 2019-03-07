@@ -11,11 +11,11 @@ This usually happens during collection of input data. Input data can be stored o
 
 * 2. handle large read/query volume: Millions merchants want to get insight about their business. Read/Query patterns are time-series related metrics.
 
-For faster Query of time series related matrix data must be sharded with appropriate shard key. A simple shardkey can be(Key, Date) where key can be any useful report. For example Google Anaylytics like system you want to know "How many people view page X on date Y". In this case shard key is (page, date). It will make the query much as query load is distributed among the mongodb shards.
+For faster Query of time series related matrix data must be sharded with appropriate shard key. A simple shardkey can be(Key, Date) where key can be any useful report. For example Google Anaylytics like system you want to know "How many people view page X on date Y". In this case shard key is (page, date). It will make the query much faster as query load is distributed among the mongodb shards.
 
 * 3. provide metrics to customers with at most one hour delay.
 
-This design will maximum use of available hardware top provide matrix every hour. If it fails scaling is necessary in data processing (Hadoop) layer.
+The design will maximum use of available hardware top provide matrix every hour. If it fails scaling is necessary in data processing (Hadoop) layer.
 
 * 4. run with minimum downtime.
 
@@ -23,7 +23,7 @@ High availability Cluster has to be configured in different level. Hadoop has bu
 
 * 5. have the ability to reprocess historical data in case of bugs in the processing logic.
 
-Backend batch process should be able to run for individual date or period. When rerunning for previous date, system will revert to previous state. For example, a report like "How many people view page X on month Y", if this report is already generated it can not be reverted to a specific date. Backup of input files and database should be taken in order to allow the system rerunning. 
+Backend batch process should be able to run for individual date or period. When rerunning for previous date, system will revert to previous state. For example, a report like "How many people view page X on month Y", if this report is already generated it can not be reverted to a specific date. Backup of input files and database should be taken in order to allow the system rerunning for previous date. 
 
 
 
